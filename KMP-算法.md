@@ -38,18 +38,21 @@ int KMP(char T[], char P[]) {
 		}
 	}
 	delete Next;
-	return i - j;
+	if (j == strlen(P))
+		return i - strlen(P);
+	else
+		return -1;
 }
 
 
 
 
 int main() {
-	char org[] = "ABABABABABC";
+	char org[] = "ABABABABABD";
 	char str[] = "ABABD";
 	int len = strlen(org);
 	int index = KMP(org, str);
-	if (index==len) {
+	if (index== -1) {
 		cout << "not found" << endl;
 	}
 	else
